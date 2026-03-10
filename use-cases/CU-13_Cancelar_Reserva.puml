@@ -1,0 +1,50 @@
+@startuml
+title CU-13 - Cancelar Reserva
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFF7F4
+  BorderColor black
+}
+
+actor Cliente
+actor "Pasarela de Pago Externa" as Pasarela
+actor "Servidor de Email" as Email
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-13\nCancelar Reserva" as CU13
+
+    usecase "Validar Sesión Activa" as ValidarSesion
+    usecase "Seleccionar Reserva" as SeleccionarReserva
+    usecase "Validar Política de Cancelación" as ValidarPolitica
+    usecase "Calcular Penalización\n(si aplica)" as CalcularPenalizacion
+    usecase "Procesar Reembolso" as ProcesarReembolso
+    usecase "Actualizar Estado de Reserva" as ActualizarEstado
+    usecase "Actualizar Disponibilidad" as ActualizarDisponibilidad
+    usecase "Enviar Confirmación\npor Email" as EnviarEmail
+}
+
+'========================
+' Relación Actor
+'========================
+
+Cliente --> CU13
+Pasarela --> ProcesarReembolso
+Email --> EnviarEmail
+
+'========================
+' Descomposición Principal
+'========================
+
+CU13 .> ValidarSesion : <<include>>
+CU13 .> SeleccionarReserva : <<include>>
+CU13 .> ValidarPolitica : <<include>>
+CU13 .> CalcularPenalizacion : <<include>>
+CU13 .> ProcesarReembolso : <<include>>
+CU13 .> ActualizarEstado : <<include>>
+CU13 .> ActualizarDisponibilidad : <<include>>
+CU13 .> EnviarEmail : <<include>>
+
+@enduml

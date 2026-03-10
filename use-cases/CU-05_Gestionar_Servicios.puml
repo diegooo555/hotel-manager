@@ -1,0 +1,52 @@
+@startuml
+title CU-05 - Gestionar Servicios
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4FFF9
+  BorderColor black
+}
+
+actor Administrador
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-05\nGestionar Servicios" as CU05
+
+    usecase "CU-05.1\nCrear Servicio" as CU051
+    usecase "CU-05.2\nEditar Servicio" as CU052
+    usecase "CU-05.3\nEliminar Servicio" as CU053
+    usecase "CU-05.4\nConsultar Servicios" as CU054
+    usecase "CU-05.5\nAsociar Servicio a Habitación" as CU055
+
+    usecase "Validar Datos del Servicio" as ValidarServicio
+    usecase "Verificar Servicio en Uso" as VerificarUso
+}
+
+'========================
+' Relación Actor
+'========================
+
+Administrador --> CU05
+
+'========================
+' Descomposición del Caso Principal
+'========================
+
+CU05 .> CU051 : <<include>>
+CU05 .> CU052 : <<include>>
+CU05 .> CU053 : <<include>>
+CU05 .> CU054 : <<include>>
+CU05 .> CU055 : <<include>>
+
+'========================
+' Validaciones de Negocio
+'========================
+
+CU051 .> ValidarServicio : <<include>>
+CU052 .> ValidarServicio : <<include>>
+
+CU053 .> VerificarUso : <<include>>
+
+@enduml

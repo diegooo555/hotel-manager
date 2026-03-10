@@ -1,0 +1,50 @@
+@startuml
+title CU-01 - Gestionar Habitaciones
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4F8FF
+  BorderColor black
+}
+
+actor Administrador
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-01\nGestionar Habitaciones" as CU01
+
+    usecase "CU-01.1\nCrear Habitación" as CU011
+    usecase "CU-01.2\nEditar Habitación" as CU012
+    usecase "CU-01.3\nEliminar Habitación" as CU013
+    usecase "CU-01.4\nConsultar Habitación" as CU014
+
+    usecase "Validar Datos\nHabitación" as Validar
+    usecase "Verificar Reservas\nActivas" as Verificar
+}
+
+'========================
+' Relación Actor
+'========================
+
+Administrador --> CU01
+
+'========================
+' Descomposición funcional
+'========================
+
+CU01 .> CU011 : <<include>>
+CU01 .> CU012 : <<include>>
+CU01 .> CU013 : <<include>>
+CU01 .> CU014 : <<include>>
+
+'========================
+' Validaciones internas
+'========================
+
+CU011 .> Validar : <<include>>
+CU012 .> Validar : <<include>>
+
+CU013 .> Verificar : <<include>>
+
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+title CU-02 - Gestionar Disponibilidad
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F8FFF4
+  BorderColor black
+}
+
+actor Administrador
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-02\nGestionar Disponibilidad" as CU02
+
+    usecase "CU-02.1\nSeleccionar Habitación" as CU021
+    usecase "CU-02.2\nDefinir Rango de Fechas" as CU022
+    usecase "CU-02.3\nActualizar Disponibilidad" as CU023
+
+    usecase "Validar Rango de Fechas" as ValidarFechas
+    usecase "Verificar Conflicto\ncon Reservas Activas" as VerificarReservas
+}
+
+'========================
+' Relación Actor
+'========================
+
+Administrador --> CU02
+
+'========================
+' Descomposición del Caso Principal
+'========================
+
+CU02 .> CU021 : <<include>>
+CU02 .> CU022 : <<include>>
+CU02 .> CU023 : <<include>>
+
+'========================
+' Validaciones del Negocio
+'========================
+
+CU022 .> ValidarFechas : <<include>>
+CU023 .> VerificarReservas : <<include>>
+
+@enduml

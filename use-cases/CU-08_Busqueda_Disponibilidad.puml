@@ -1,0 +1,43 @@
+@startuml
+title CU-08 - Búsqueda de Disponibilidad
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4FFF4
+  BorderColor black
+}
+
+actor Cliente
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-08\nBuscar Disponibilidad" as CU08
+
+    usecase "Ingresar Fechas\n(Check-in / Check-out)" as IngresarFechas
+    usecase "Ingresar Número de Personas" as IngresarPersonas
+    usecase "Validar Rango de Fechas" as ValidarFechas
+    usecase "Validar Capacidad" as ValidarCapacidad
+    usecase "Consultar Habitaciones\nDisponibles" as ConsultarHabitaciones
+    usecase "Filtrar por Capacidad\n y Disponibilidad" as Filtrar
+}
+
+'========================
+' Relación Actor
+'========================
+
+Cliente --> CU08
+
+'========================
+' Descomposición Principal
+'========================
+
+CU08 .> IngresarFechas : <<include>>
+CU08 .> IngresarPersonas : <<include>>
+CU08 .> ValidarFechas : <<include>>
+CU08 .> ValidarCapacidad : <<include>>
+CU08 .> ConsultarHabitaciones : <<include>>
+
+ConsultarHabitaciones .> Filtrar : <<include>>
+
+@enduml

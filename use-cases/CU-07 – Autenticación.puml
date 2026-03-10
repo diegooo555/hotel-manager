@@ -1,0 +1,57 @@
+@startuml
+title CU-07 - Autenticación
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFF4F8
+  BorderColor black
+}
+
+actor Cliente
+actor "Servidor de Email" as Email
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-07\nAutenticación" as CU07
+
+    usecase "CU-07.1\nIniciar Sesión" as CU071
+    usecase "CU-07.2\nRecuperar Contraseña" as CU072
+
+    usecase "Validar Credenciales" as ValidarCredenciales
+    usecase "Generar Sesión Segura" as GenerarSesion
+    usecase "Generar Token de Recuperación" as GenerarToken
+    usecase "Enviar Email de Recuperación" as EnviarRecuperacion
+    usecase "Restablecer Contraseña" as Restablecer
+}
+
+'========================
+' Relación Actor
+'========================
+
+Cliente --> CU07
+Email --> EnviarRecuperacion
+
+'========================
+' Descomposición Principal
+'========================
+
+CU07 .> CU071 : <<include>>
+CU07 .> CU072 : <<extend>>
+
+'========================
+' Flujo Iniciar Sesión
+'========================
+
+CU071 .> ValidarCredenciales : <<include>>
+CU071 .> GenerarSesion : <<include>>
+
+'========================
+' Flujo Recuperar Contraseña
+'========================
+
+CU072 .> GenerarToken : <<include>>
+CU072 .> EnviarRecuperacion : <<include>>
+CU072 .> Restablecer : <<include>>
+
+@enduml

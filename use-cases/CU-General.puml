@@ -1,0 +1,78 @@
+@startuml
+title Sistema de Reservas Hoteleras - Diagrama de Casos de Uso
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F9F9F9
+  BorderColor black
+}
+
+actor Administrador
+actor Cliente
+actor "Pasarela de Pago Externa" as Pasarela
+actor "Servidor de Email" as Email
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    package "Módulo Administración" {
+
+        usecase "CU-01\nGestionar Habitaciones" as CU01
+        usecase "CU-02\nGestionar Disponibilidad" as CU02
+        usecase "CU-03\nGestionar Precios" as CU03
+        usecase "CU-04\nGestionar Ofertas" as CU04
+        usecase "CU-05\nGestionar Servicios" as CU05
+        usecase "CU-06\nGenerar Reportes" as CU06
+    }
+
+    package "Módulo Cliente" {
+
+        usecase "CU-07\nRegistrar Cliente" as CU07
+        usecase "CU-08\nAutenticación" as CU08
+        usecase "CU-09\nBuscar Disponibilidad" as CU09
+        usecase "CU-10\nVisualizar Resultados" as CU10
+        usecase "CU-11\nCrear Reserva" as CU11
+        usecase "CU-14\nConsultar Historial" as CU14
+        usecase "CU-15\nCancelar Reserva" as CU15
+    }
+
+    package "Módulo Transversal" {
+
+        usecase "CU-12\nProcesar Pago" as CU12
+        usecase "CU-13\nConfirmar Reserva" as CU13
+        usecase "CU-16\nEnviar Notificaciones" as CU16
+    }
+}
+
+'======================
+' Relaciones Actores
+'======================
+
+Administrador --> CU01
+Administrador --> CU02
+Administrador --> CU03
+Administrador --> CU04
+Administrador --> CU05
+Administrador --> CU06
+
+Cliente --> CU07
+Cliente --> CU08
+Cliente --> CU09
+Cliente --> CU10
+Cliente --> CU11
+Cliente --> CU14
+Cliente --> CU15
+
+Pasarela --> CU12
+Email --> CU16
+
+'======================
+' Relaciones Include
+'======================
+
+CU10 .> CU09 : <<include>>
+CU11 .> CU12 : <<include>>
+CU13 .> CU12 : <<include>>
+CU13 .> CU16 : <<include>>
+
+@enduml

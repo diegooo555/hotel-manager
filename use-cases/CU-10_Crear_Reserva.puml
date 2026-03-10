@@ -1,0 +1,50 @@
+@startuml
+title CU-10 - Crear Reserva
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4FBFF
+  BorderColor black
+}
+
+actor Cliente
+actor "Pasarela de Pago Externa" as Pasarela
+actor "Servidor de Email" as Email
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-10\nCrear Reserva" as CU10
+
+    usecase "Seleccionar Habitación" as Seleccionar
+    usecase "Validar Disponibilidad\nActual" as ValidarDisponibilidad
+    usecase "Calcular Precio Final" as CalcularPrecio
+    usecase "Confirmar Datos de Reserva" as ConfirmarDatos
+    usecase "Procesar Pago" as ProcesarPago
+    usecase "Generar Reserva" as GenerarReserva
+    usecase "Actualizar Disponibilidad" as ActualizarDisponibilidad
+    usecase "Enviar Confirmación\npor Email" as EnviarEmail
+}
+
+'========================
+' Relaciones Actor
+'========================
+
+Cliente --> CU10
+Pasarela --> ProcesarPago
+Email --> EnviarEmail
+
+'========================
+' Descomposición Principal
+'========================
+
+CU10 .> Seleccionar : <<include>>
+CU10 .> ValidarDisponibilidad : <<include>>
+CU10 .> CalcularPrecio : <<include>>
+CU10 .> ConfirmarDatos : <<include>>
+CU10 .> ProcesarPago : <<include>>
+CU10 .> GenerarReserva : <<include>>
+CU10 .> ActualizarDisponibilidad : <<include>>
+CU10 .> EnviarEmail : <<include>>
+
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+title CU-11 - Integración Pasarela de Pago
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFF4F4
+  BorderColor black
+}
+
+actor "Pasarela de Pago Externa" as Pasarela
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-11\nProcesar Pago en Línea" as CU11
+
+    usecase "Generar Orden de Pago" as GenerarOrden
+    usecase "Enviar Solicitud a Pasarela" as EnviarSolicitud
+    usecase "Redirigir Cliente\n a Plataforma de Pago" as Redirigir
+    usecase "Recibir Respuesta de Pago" as RecibirRespuesta
+    usecase "Validar Estado de Transacción" as ValidarEstado
+    usecase "Registrar Transacción" as RegistrarTransaccion
+    usecase "Notificar Resultado\n al Módulo de Reserva" as NotificarReserva
+}
+
+'========================
+' Actor Externo
+'========================
+
+Pasarela --> EnviarSolicitud
+Pasarela --> RecibirRespuesta
+
+'========================
+' Descomposición Principal
+'========================
+
+CU11 .> GenerarOrden : <<include>>
+CU11 .> EnviarSolicitud : <<include>>
+CU11 .> Redirigir : <<include>>
+CU11 .> RecibirRespuesta : <<include>>
+CU11 .> ValidarEstado : <<include>>
+CU11 .> RegistrarTransaccion : <<include>>
+CU11 .> NotificarReserva : <<include>>
+
+@enduml

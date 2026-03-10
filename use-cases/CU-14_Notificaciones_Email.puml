@@ -1,0 +1,36 @@
+@startuml
+title RF-14 - Notificaciones por Email
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor Cliente
+actor "Servicio de Correo" as MailService
+actor Sistema
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "Enviar Confirmación\n de Reserva" as UC1
+    usecase "Enviar Recordatorio\n de Check-in" as UC2
+    usecase "Enviar Promoción\n o Descuento" as UC3
+    usecase "Registrar Log de\n Notificación" as UC4
+
+}
+
+Sistema --> UC1
+Sistema --> UC2
+Sistema --> UC3
+
+UC1 --> MailService : <<include>>
+UC2 --> MailService : <<include>>
+UC3 --> MailService : <<include>>
+
+UC1 --> UC4 : <<include>>
+UC2 --> UC4 : <<include>>
+UC3 --> UC4 : <<include>>
+
+Cliente <-- UC1
+Cliente <-- UC2
+Cliente <-- UC3
+
+@enduml

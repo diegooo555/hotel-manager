@@ -1,0 +1,22 @@
+@startuml
+title CU-04 Gestión de Ofertas y Descuentos
+left to right direction
+
+actor Administrador
+
+rectangle Sistema {
+
+usecase "Gestionar Ofertas y Descuentos" as UC1
+usecase "Crear Oferta o Descuento" as UC2
+usecase "Modificar Oferta o Descuento" as UC3
+usecase "Eliminar Oferta o Descuento" as UC4
+
+}
+
+Administrador --> UC1
+
+UC1 .> UC2 : <<include>>
+UC1 .> UC3 : <<include>>
+UC1 .> UC4 : <<include>>
+
+@enduml

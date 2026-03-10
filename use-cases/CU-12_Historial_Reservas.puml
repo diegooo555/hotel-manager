@@ -1,0 +1,40 @@
+@startuml
+title CU-12 - Historial de Reservas
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4F9FF
+  BorderColor black
+}
+
+actor Cliente
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-12\nConsultar Historial de Reservas" as CU12
+
+    usecase "Validar Sesión Activa" as ValidarSesion
+    usecase "Obtener Reservas del Cliente" as ObtenerReservas
+    usecase "Clasificar Reservas\n(Actuales / Pasadas)" as Clasificar
+    usecase "Consultar Estado de Reserva" as ConsultarEstado
+    usecase "Mostrar Detalle de Reserva" as MostrarDetalle
+}
+
+'========================
+' Relación Actor
+'========================
+
+Cliente --> CU12
+
+'========================
+' Descomposición Principal
+'========================
+
+CU12 .> ValidarSesion : <<include>>
+CU12 .> ObtenerReservas : <<include>>
+CU12 .> Clasificar : <<include>>
+CU12 .> ConsultarEstado : <<include>>
+CU12 .> MostrarDetalle : <<include>>
+
+@enduml

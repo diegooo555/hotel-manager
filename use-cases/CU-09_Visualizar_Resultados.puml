@@ -1,0 +1,40 @@
+@startuml
+title CU-09 - Visualización de Resultados
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFFDF4
+  BorderColor black
+}
+
+actor Cliente
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-09\nVisualizar Resultados" as CU09
+
+    usecase "Obtener Habitaciones\nDisponibles" as ObtenerHabitaciones
+    usecase "Calcular Precio Total\n(según fechas)" as CalcularPrecio
+    usecase "Aplicar Descuentos\n y Ofertas" as AplicarDescuentos
+    usecase "Incluir Servicios\nAsociados" as IncluirServicios
+    usecase "Mostrar Información\nDetallada al Cliente" as MostrarResultados
+}
+
+'========================
+' Relación Actor
+'========================
+
+Cliente --> CU09
+
+'========================
+' Descomposición Principal
+'========================
+
+CU09 .> ObtenerHabitaciones : <<include>>
+CU09 .> CalcularPrecio : <<include>>
+CU09 .> AplicarDescuentos : <<include>>
+CU09 .> IncluirServicios : <<include>>
+CU09 .> MostrarResultados : <<include>>
+
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+title CU-03 - Gestionar Precios
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFF8F4
+  BorderColor black
+}
+
+actor Administrador
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-03\nGestionar Precios" as CU03
+
+    usecase "CU-03.1\nDefinir Precio por Tipo de Habitación" as CU031
+    usecase "CU-03.2\nConfigurar Precio por Temporada" as CU032
+    usecase "CU-03.3\nAjustar Precio por Demanda" as CU033
+
+    usecase "Validar Rango de Temporada" as ValidarTemporada
+    usecase "Verificar Conflicto de Configuración" as VerificarConflicto
+    usecase "Calcular Precio Final" as CalcularPrecio
+}
+
+'========================
+' Relación Actor
+'========================
+
+Administrador --> CU03
+
+'========================
+' Descomposición del Caso Principal
+'========================
+
+CU03 .> CU031 : <<include>>
+CU03 .> CU032 : <<include>>
+CU03 .> CU033 : <<include>>
+
+'========================
+' Reglas de Negocio
+'========================
+
+CU032 .> ValidarTemporada : <<include>>
+CU032 .> VerificarConflicto : <<include>>
+
+CU033 .> CalcularPrecio : <<include>>
+
+@enduml

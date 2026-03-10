@@ -1,0 +1,30 @@
+@startuml
+title RF-15 - Generación de Reportes
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor Administrador
+actor "Base de Datos" as DB
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "Generar Reporte de\n Ocupación" as UC1
+    usecase "Generar Reporte de\n Ingresos" as UC2
+    usecase "Filtrar por Rango\n de Fechas" as UC3
+    usecase "Exportar Reporte\n (PDF/Excel)" as UC4
+}
+
+Administrador --> UC1
+Administrador --> UC2
+
+UC1 --> UC3 : <<include>>
+UC2 --> UC3 : <<include>>
+
+UC1 --> DB : <<include>>
+UC2 --> DB : <<include>>
+
+UC1 --> UC4 : <<extend>>
+UC2 --> UC4 : <<extend>>
+
+@enduml

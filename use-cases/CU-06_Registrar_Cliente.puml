@@ -1,0 +1,44 @@
+@startuml
+title CU-06 - Registrar Cliente
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4F6FF
+  BorderColor black
+}
+
+actor Cliente
+actor "Servidor de Email" as Email
+
+rectangle "Sistema de Reservas Hoteleras" {
+
+    usecase "CU-06\nRegistrar Cliente" as CU06
+
+    usecase "Ingresar Datos\n(Email y Contraseña)" as IngresarDatos
+    usecase "Validar Formato de Email" as ValidarEmail
+    usecase "Verificar Email No Registrado" as VerificarEmail
+    usecase "Encriptar Contraseña" as Encriptar
+    usecase "Guardar Cliente" as GuardarCliente
+    usecase "Enviar Confirmación\npor Email" as EnviarConfirmacion
+}
+
+'========================
+' Relación Actor
+'========================
+
+Cliente --> CU06
+Email --> EnviarConfirmacion
+
+'========================
+' Descomposición del Caso Principal
+'========================
+
+CU06 .> IngresarDatos : <<include>>
+CU06 .> ValidarEmail : <<include>>
+CU06 .> VerificarEmail : <<include>>
+CU06 .> Encriptar : <<include>>
+CU06 .> GuardarCliente : <<include>>
+CU06 .> EnviarConfirmacion : <<include>>
+
+@enduml
